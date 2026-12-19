@@ -1,3 +1,5 @@
+First, read the shared rules at `.cratis/ai/rules/general.md` from the repository root.
+
 # Automation — project context
 
 Infrastructure and tooling that supports the Cratis development loop.
