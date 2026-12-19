@@ -15,7 +15,8 @@ Start with the prerequisites and setup checklist, then check the result before c
 - [GitHub CLI](https://cli.github.com) 2.0+, authenticated with `gh auth login`.
 - Token scopes:
   - `repo` — required, to read and write repository subscriptions.
-  - `read:org` — required, to list org members.
+  - `read:org` — needed when following people, to list org members completely
+    (the script warns that member lists may be incomplete without it).
   - `user:follow` — optional, only to follow people. Add it with
     `gh auth refresh -h github.com -s user:follow`.
 
@@ -210,6 +211,13 @@ Options:
 | `--merged-only`   | Leave closed-but-unmerged pull requests alone                     |
 | `--verbose`, `-v` | Also print what was left alone, and why                           |
 | `--jobs N`        | Parallel API calls (default 4; override via `GH_INBOX_DONE_JOBS`) |
+| `--reset-state`   | Forget which threads were already handled                         |
+
+The script keeps a local state file of threads it has already marked done
+(by default `~/.local/state/gh-inbox-done/marked-done`, or under `$XDG_STATE_HOME`;
+override with `GH_INBOX_DONE_STATE_FILE`)
+and skips them on later runs unless the thread has been updated since. It is safe
+to delete by hand.
 
 Marking a thread done is reversible — it only leaves the default inbox view.
 The thread is still there under the `is:done` filter on
