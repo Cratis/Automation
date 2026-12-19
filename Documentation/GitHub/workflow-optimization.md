@@ -53,9 +53,10 @@ Self-hosted runners keep this cheap because artifact I/O is local.
 
 ## 5. Use ephemeral runners
 
-`config.sh --ephemeral` (which we do) guarantees each job starts from a clean
-slot. Combined with `--replace`, you never accidentally inherit state from a
-previous job.
+`config.sh --ephemeral` (which we do) limits each runner registration to one job.
+Combined with `--replace`, a re-registered runner takes over its old name. The
+container filesystem is not reset between registrations when Compose restarts the
+service, so do not rely on it to discard state left by a previous job.
 
 ## 6. Prefer `runs-on` groups over individual labels
 
